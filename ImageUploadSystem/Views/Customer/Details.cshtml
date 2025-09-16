@@ -1,0 +1,30 @@
+﻿@model ImageUploadSystem.Models.Customer
+
+<div class="container mt-4">
+    <h2>@Model.Name's Profile</h2>
+
+    <a asp-controller="CustomerImages" asp-action="Index" asp-route-customerId="@Model.Id" class="btn btn-primary mb-3">Manage Images</a>
+   
+
+    <h4>Images</h4>
+    <div class="row">
+        @if (Model.Images != null && Model.Images.Count > 0)
+        {
+            foreach (var img in Model.Images)
+            {
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <img src="data:image/jpeg;base64,@img.Base64Data"
+                         class="img-thumbnail"
+                         style="height:150px;object-fit:cover;" />
+                </div>
+            }
+        }
+        else
+        {
+            <p>No images uploaded yet.</p>
+        }
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-info">+ Back To DashBaord</a>
+</div>

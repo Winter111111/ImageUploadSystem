@@ -1,0 +1,106 @@
+﻿@model List<ImageUploadSystem.Models.Customer>
+@{
+    ViewData["Title"] = "Customer Images";
+}
+
+<div class="container my-4">
+    <h2 class="mb-3">Customer Images</h2>
+
+    <!-- Choose Customer -->
+    <div class="mb-3">
+        <label for="customerSelect" class="form-label">Select Customer</label>
+        <select id="customerSelect" class="form-select">
+            <option value="">-- Select Customer --</option>
+            @foreach (var customer in Model)
+            {
+                <option value="@customer.Id">@customer.Name</option>
+            }
+        </select>
+    </div>
+
+    <!-- Upload Form -->
+    <form id="uploadForm" enctype="multipart/form-data" method="post">
+        <input type="hidden" name="customerId" id="customerId" />
+        <div class="mb-3">
+            <input class="form-control" type="file" name="files" id="files" multiple accept="image/*" />
+        </div>
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+
+    <hr />
+
+    <!-- Image Gallery -->
+    <div class="row mt-4" id="imageGallery"></div>
+</div>
+
+@section Scripts {
+    <script>
+        debugger;
+        const uploadForm = document.getElementById("uploadForm");
+        const customerSelect = document.getElementById("customerSelect");
+        const customerIdField = document.getElementById("customerId");
+        const gallery = document.getElementById("imageGallery");
+
+
+        // When customer is selected, load images
+        customerSelect.addEventListener("change", function () {
+            debugger;
+            const customerId = this.value;
+            customerIdField.value = customerId;
+            if (customerId) loadImages(customerId);
+            else gallery.innerHTML = "";
+        });
+
+        // Upload images
+        uploadForm.addEventListener("submit", async function (e) {
+            debugger;
+            e.preventDefault();
+            debugger;
+            const customerId = customerIdField.value;
+            if (!customerId) {
+                alert("Please select a customer first!");
+                return;
+            }
+
+            const formData = new FormData(uploadForm);
+            const response = await fetch(`/api/CustomerImages/upload?customerId=${customerId}`, {
+                method: "POST",
+                body: formData
+            });
+
+            if (response.ok) {
+                alert("Images uploaded successfully!");
+                loadImages(customerId);
+                uploadForm.reset();
+            } else {
+                const err = await response.text();
+                alert("Error: " + err);
+            }
+        });
+
+
+         async function loadImages(customerId) {
+            debugger;
+            const res = await fetch(`/api/CustomerImages/list/${customerId}`);
+            const images = await res.json();
+
+            let gallery = document.getElementById("imageGallery");
+            gallery.innerHTML = "";
+
+            images.forEach(img => {
+                gallery.innerHTML += `
+                    <div class="col-md-3 mb-3">
+                        <img src="${img.base64Data}" class="img-fluid rounded shadow-sm" />
+                        <button onclick="deleteImage(${img.id})" class="btn btn-sm btn-danger mt-2">Delete</button>
+                    </div>
+                `;
+            });
+        }
+
+        // Delete image
+          async function deleteImage(id) {
+            await fetch(`/api/CustomerImages/delete/${id}`, { method: "DELETE" });
+            location.reload();
+        }
+    </script>
+}

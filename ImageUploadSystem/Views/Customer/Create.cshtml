@@ -1,0 +1,16 @@
+﻿@model ImageUploadSystem.Models.Customer
+
+<div class="container mt-4">
+    <h2>Create Customer</h2>
+
+    <form asp-action="Create" method="post" class="needs-validation">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-success">Save</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-info">+ Back To DashBaord</a>
+    </form>
+</div>

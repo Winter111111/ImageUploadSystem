@@ -1,0 +1,13 @@
+﻿@model ImageUploadSystem.Models.Customer
+
+<div class="container mt-4">
+    <h2>Delete Customer</h2>
+    <h5>Are you sure you want to delete <strong>@Model.Name</strong>?</h5>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-info">+ Back To DashBaord</a>
+    </form>
+</div>

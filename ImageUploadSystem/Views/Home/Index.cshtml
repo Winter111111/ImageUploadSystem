@@ -1,0 +1,67 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@{
+    ViewData["Title"] = "Image Application System";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12 text-center mb-4">
+            <h2>Welcome, @User.Identity.Name 👋</h2>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Card 1: Customers -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                    <h5 class="card-title mt-2">Customers</h5>
+                    <p class="card-text">Manage all customers here.</p>
+                    <a asp-controller="Customer" asp-action="Index" class="btn btn-primary btn-sm">View Customers</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Add Customer -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-plus-fill fs-1 text-success"></i>
+                    <h5 class="card-title mt-2">Add Customer</h5>
+                    <p class="card-text">Create a new customer profile.</p>
+                    <a asp-controller="Customer" asp-action="Create" class="btn btn-success btn-sm">Add New</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: My Profile -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-circle fs-1 text-info"></i>
+                    <h5 class="card-title mt-2">Images</h5>
+                    <p class="card-text">View your images details.</p>
+                    <a asp-controller="Customer" asp-action="CustomerImages" class="btn btn-info btn-sm">Add Images</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4: Logout -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-box-arrow-right fs-1 text-danger"></i>
+                    <h5 class="card-title mt-2">Logout</h5>
+                    <p class="card-text">Sign out from your account.</p>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-danger btn-sm">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
